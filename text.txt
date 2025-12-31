@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>معمل اليسر</title>
+<style>
+.hidden { display: none; }
+input, select, button { margin: 5px; padding: 5px; width: 90%; }
+h2, h3, h4 { margin: 5px 0; }
+</style>
+</head>
+<body>
+
+<!-- شاشة الدخول -->
+<div id="loginBox">
+  <input id="mainCode" placeholder="ادخل الكود">
+  <button onclick="login()">دخول</button>
+</div>
+
+<!-- واجهة الموظف -->
+<div id="employeePanel" class="hidden">
+  <h2>مرحبًا بك في معمل اليسر</h2>
+
+  <!-- إضافة مريض -->
+  <div id="addPatientSection">
+    <h3>إضافة مريض جديد</h3>
+    <input id="newPatientName" placeholder="اسم المريض">
+    <input id="newPatientAge" placeholder="السن">
+    <input id="newPatientCode" placeholder="كود المريض">
+    <button onclick="addPatient()">إضافة المريض</button>
+  </div>
+
+  <!-- اختيار المريض -->
+  <div id="choosePatientSection">
+    <h3>اختر المريض لتسجيل التحاليل</h3>
+    <select id="patientSelect">
+      <option value="">اختر المريض</option>
+    </select>
+  </div>
+
+  <!-- CBC -->
+  <div id="cbcSection">
+    <h4>CBC - صورة دم كاملة</h4>
+    <input id="hb" placeholder="Hb">
+    <input id="rbc" placeholder="RBC Count">
+    <input id="hct" placeholder="HCT">
+    <input id="mcv" placeholder="MCV">
+    <input id="mch" placeholder="MCH">
+    <input id="mchc" placeholder="MCHC">
+    <input id="rdw" placeholder="RDW">
+    <input id="wbc" placeholder="WBC Count">
+    <input id="neut" placeholder="Neutrophils %">
+    <input id="lymph" placeholder="Lymphocytes %">
+    <input id="mono" placeholder="Monocytes %">
+    <input id="eos" placeholder="Eosinophils %">
+    <input id="baso" placeholder="Basophils %">
+    <input id="plt" placeholder="Platelets">
+    <input id="mpv" placeholder="MPV">
+    <button onclick="saveCBC()">حفظ CBC</button>
+  </div>
+
+  <!-- الكيمياء الحيوية -->
+  <div id="bioSection">
+    <h4>تحاليل الكيمياء الحيوية</h4>
+    <select id="bioCategory" onchange="loadBioTests()">
+      <option value="">اختر الفئة</option>
+      <option value="sugar">تحاليل السكر</option>
+      <option value="liver">وظائف الكبد</option>
+      <option value="kidney">وظائف الكلى</option>
+      <option value="lipid">دهون الدم</option>
+      <option value="electrolytes">الأملاح والمعادن</option>
+      <option value="thyroid">الغدة الدرقية</option>
+      <option value="hormones">الهرمونات</option>
+      <option value="cardiac">إنزيمات القلب</option>
+      <option value="tumor">دلالات الأورام</option>
+      <option value="vitamins">فيتامينات</option>
+    </select>
+    <select id="bioTest">
+      <option value="">اختر التحليل</option>
+    </select>
+    <input type="text" id="bioResult" placeholder="اكتب النتيجة">
+    <button onclick="saveBio()">حفظ النتيجة</button>
+  </div>
+
+  <!-- Urine -->
+  <div id="urineSection">
+    <h4>Urine Complete</h4>
+    <input id="urColor" placeholder="Color">
+    <input id="urAppearance" placeholder="Appearance">
+    <input id="urSG" placeholder="Specific Gravity">
+    <input id="urPH" placeholder="pH">
+    <input id="urProtein" placeholder="Protein">
+    <input id="urGlucose" placeholder="Glucose">
+    <input id="urKetone" placeholder="Ketone">
+    <input id="urBlood" placeholder="Blood">
+    <input id="urPus" placeholder="Pus Cells /HPF">
+    <input id="urRBC" placeholder="RBCs /HPF">
+    <input id="urEpi" placeholder="Epithelial Cells">
+    <input id="urAmorphous" placeholder="Amorphous (Urates / Phosphates)">
+    <input id="urCrystals" placeholder="Crystals">
+    <input id="urCasts" placeholder="Casts">
+    <input id="urBacteria" placeholder="Bacteria">
+    <h5>Urine Culture</h5>
+    <input id="urCulture" placeholder="Culture Result">
+    <input id="urOrganism" placeholder="Organism">
+    <button onclick="saveUrine()">حفظ Urine</button>
+  </div>
+
+  <!-- Stool -->
+  <div id="stoolSection">
+    <h4>Stool Complete</h4>
+    <input id="stColor" placeholder="Color">
+    <input id="stCons" placeholder="Consistency">
+    <input id="stMucus" placeholder="Mucus">
+    <input id="stBlood" placeholder="Blood">
+    <input id="stPus" placeholder="Pus Cells">
+    <input id="stRBC" placeholder="RBCs">
+    <input id="stOva" placeholder="Ova">
+    <input id="stParasite" placeholder="Parasite">
+    <input id="stCyst" placeholder="Cyst">
+    <input id="stHpy" placeholder="H.pylori Antigen">
+    <h5>Stool Culture</h5>
+    <input id="stCulture" placeholder="Culture Result">
+    <input id="stOrganism" placeholder="Organism">
+    <button onclick="saveStool()">حفظ Stool</button>
+  </div>
+
+  <!-- إضافة موظف -->
+  <div id="addEmployeeSection">
+    <h3>إضافة موظف جديد</h3>
+    <input id="empName" placeholder="اسم الموظف">
+    <input id="empCode" placeholder="كود الموظف">
+    <button onclick="addEmployee()">إضافة الموظف</button>
+  </div>
+</div>
+
+<!-- واجهة المريض -->
+<div id="patientPanel" class="hidden">
+  <h2>نتائج التحاليل</h2>
+  <input id="patientSearch" placeholder="ادخل كود المريض">
+  <button onclick="showPatientResults(patientSearch.value)">عرض النتائج</button>
+  <div id="patientResults"></div>
+  <button onclick="sendWhatsApp()">إرسال للطبيب</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
